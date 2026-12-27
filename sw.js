@@ -3,7 +3,7 @@
  * 单文件版所有内容都在 index.html 内，因此外壳只有一个大 HTML + 图标 + manifest。
  * 更新：修改 APP_VERSION（构建脚本会自动注入构建号），新 SW 进入 waiting，页面提示刷新。
  */
-var APP_VERSION = 'vocab-all-pwa-v20261226100553';
+var APP_VERSION = 'vocab-all-pwa-v20261227042603';
 var SHELL = [
   './',
   './index.html',

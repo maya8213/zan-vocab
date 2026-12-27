@@ -22,7 +22,7 @@
 :root{--primary:#6c5ce7;--primary-light:#a29bfe;--accent:#fd79a8;--sun:#fdcb6e;--green:#00b894;--bg:linear-gradient(135deg,#667eea 0%,#764ba2 100%);--card:#fff;--text:#2d3436;--muted:#8e94a3;--shadow:0 8px 24px rgba(45,52,54,.12);--radius:18px;--tap:44px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 /* PWA 首次加载遮罩（30MB 单文件解析/下载期间给明确反馈，避免误以为白屏） */
-#appBoot{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;text-align:center;padding:30px;transition:opacity .4s ease;}
+#appBoot{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;text-align:center;padding:30px;transition:opacity .4s ease;}
 #appBoot.hide{opacity:0;pointer-events:none;}
 #appBoot .boot-emoji{font-size:64px;animation:bounce 1.4s infinite;line-height:1;}
 #appBoot .boot-title{font-size:20px;font-weight:800;}
@@ -1675,9 +1675,12 @@ function gateStart(){
     if(btn){ btn.onclick=tryActivate; }
     if(inp){ inp.onkeydown=function(e){ var k=e.key||e.keyCode; if(k==='Enter'||k===13){ tryActivate(); } }; }
     setTimeout(function(){ try{ inp.focus(); }catch(e){} },300);
+    // 脚本已就绪、按钮事件已绑定，立即撤掉加载遮罩，避免它与激活层重叠时拦截点击
+    hideAppBoot();
   }catch(e){
     // 即使门禁初始化异常，也尽量保证按钮可点
     var b2=document.getElementById('activateBtn'); if(b2){ b2.onclick=tryActivate; }
+    hideAppBoot();
   }
 }
 
