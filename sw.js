@@ -1,9 +1,10 @@
-/* 赞赞背单词 PWA Service Worker
- * 策略：安装时预缓存应用外壳；同源 GET 请求缓存优先、后台更新（stale-while-revalidate）。
- * 单文件版所有内容都在 index.html 内，因此外壳只有一个大 HTML + 图标 + manifest。
+/* 赞赞背单词 PWA Service Worker（瘦身网站版）
+ * 策略：安装时预缓存应用外壳（轻量 index.html ~1MB + 图标 + manifest）；
+ * 同源 GET 采用 stale-while-revalidate。audio/*.json 音频分包不预缓存，
+ * 首次用到某册发音时由页面 fetch、再由本 SW 运行时缓存，之后离线可播已听过的册。
  * 更新：修改 APP_VERSION（构建脚本会自动注入构建号），新 SW 进入 waiting，页面提示刷新。
  */
-var APP_VERSION = 'vocab-all-pwa-v20261227042603';
+var APP_VERSION = 'vocab-all-pwa-v20261227052535';
 var SHELL = [
   './',
   './index.html',

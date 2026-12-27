@@ -1,11 +1,15 @@
-赞赞背单词 PWA 部署目录
+赞赞背单词 PWA 部署目录（瘦身网站版）
 
-把本目录内的【全部文件】原样上传到任意静态网站托管（不要只传 index.html，
-否则 manifest、图标、sw.js 会 404）。
+把本目录内的【全部文件和 audio 子目录】原样上传到任意静态网站托管
+（不要只传 index.html，否则 manifest、图标、sw.js、audio 音频包会 404）。
 
-必需文件：index.html、sw.js、manifest.webmanifest、icon-192.png、icon-512.png、icon-maskable-512.png
+必需内容：
+  index.html（首屏主程序，约 1MB，不含音频）
+  sw.js、manifest.webmanifest、三个 icon-*.png
+  audio/ 子目录：七册音频包 xb1.json、bx1.json …（首次点某册/发音时按需加载，听过即缓存）
 
 注意：
-1. Service Worker 只在 https:// 或本机 http://localhost 下工作；file:// 双击打开时自动退化为普通单文件版，不影响使用。
+1. Service Worker 只在 https:// 或本机 http://localhost 下工作；file:// 双击打开请使用同目录上一级的“单文件版.html”（音频已内嵌），网站版不支持 file:// 加载音频包。
 2. sw.js 的缓存版本号已在构建时注入时间戳；每次重新构建并整目录覆盖上传后，已安装用户下次打开会收到“发现新版本”提示。
 3. 若部署在子路径（如 https://用户名.github.io/仓库名/），本项目使用相对路径，无需修改。
+4. 首次使用某一册的发音需联网下载该册音频包（每册约 2–4MB）；下载后由 Service Worker 缓存，之后离线也能播放已听过的册。
